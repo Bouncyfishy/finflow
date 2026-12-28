@@ -1,0 +1,41 @@
+{
+  "name": "finflow-pc",
+  "version": "2.6.0",
+  "author": "Bouncyfishy",
+  "description": "ФинФлоу — личный финансовый менеджер",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "keywords": [],
+  "license": "ISC",
+  "type": "commonjs",
+  "build": {
+    "appId": "com.bouncyfishy.finflow",
+    "productName": "FinFlow",
+    "copyright": "Copyright © 2026 Bouncyfishy",
+    "files": [
+      "main.js",
+      "index.html",
+      "icon.png"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ФинФлоу",
+      "language": "1049"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
