@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>ФинФлоу — Финансовый менеджер v2.6</title>
+  <title>ФинФлоу — Финансовый менеджер v2.7</title>
   <style>
     /* ==================== CSS-ПЕРЕМЕННЫЕ И ТЕМЫ ==================== */
     :root, [data-theme="light"] {
@@ -1077,6 +1077,7 @@
     }
     @keyframes aiSpin { to { transform: rotate(360deg); } }
   </style>
+  <link rel="stylesheet" href="css/mobile.css" />
 </head>
 <body>
   <div class="status-bar-shield" aria-hidden="true"></div>
@@ -1088,7 +1089,7 @@
         <div style="min-width:0;flex:1">
           <div style="display:flex;align-items:center;gap:6px">
             <span class="brand-name">ФинФлоу</span>
-            <span class="badge badge-accent app-ver-badge" style="font-size:10px;padding:2px 7px">v2.6</span>
+            <span class="badge badge-accent app-ver-badge" style="font-size:10px;padding:2px 7px">v2.7</span>
           </div>
           <div class="brand-sub">Умный учёт финансов</div>
         </div>
@@ -1804,12 +1805,12 @@
 
           <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
             <div>
-              <div style="font-weight:700;font-size:14px">О приложении: ФинФлоу · Версия <span class="app-ver-num">2.6</span></div>
+              <div style="font-weight:700;font-size:14px">О приложении: ФинФлоу · Версия <span class="app-ver-num">2.7</span></div>
               <div class="card-sub">Универсальный финансовый менеджер с учётом вкладов, подписок, Советником, GigaChat ИИ и синхронизацией с Google Таблицами</div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
               <button type="button" class="btn btn-secondary btn-sm" onclick="checkForUpdates(true)">Проверить обновления</button>
-              <span class="badge badge-accent app-ver-badge">v2.6</span>
+              <span class="badge badge-accent app-ver-badge">v2.7</span>
             </div>
           </div>
         </section>
@@ -1847,7 +1848,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
         <div style="display:flex;align-items:center;gap:8px">
           <strong>Дополнительные разделы</strong>
-          <span class="badge badge-accent app-ver-badge" style="font-size:10px;padding:2px 7px">v2.6</span>
+          <span class="badge badge-accent app-ver-badge" style="font-size:10px;padding:2px 7px">v2.7</span>
         </div>
         <button type="button" class="icon-btn" style="width:30px;height:30px" onclick="closeMoreSheet()">✕</button>
       </div>
@@ -2209,7 +2210,7 @@
       <div class="modal-head">
         <div style="display:flex;align-items:center;gap:8px">
           <h3>Доступно обновление</h3>
-          <span id="updVerBadge" class="badge badge-green">v2.6</span>
+          <span id="updVerBadge" class="badge badge-green">v2.7</span>
         </div>
         <button type="button" class="icon-btn" style="width:32px;height:32px" onclick="closeModal('updateModal')">✕</button>
       </div>
@@ -2306,7 +2307,7 @@ function jsonOut(obj) {
 
   <script>
     // ==================== КОНСТАНТЫ И СОСТОЯНИЕ ====================
-    const APP_VERSION = '2.6';
+    const APP_VERSION = '2.7';
     const GITHUB_REPO = 'Bouncyfishy/finflow';
     const SKIP_UPDATE_KEY = 'finflow_skip_ver_v1';
     let latestFoundVersion = '';	
@@ -5321,5 +5322,6 @@ function jsonOut(obj) {
       }
     });
   </script>
+  <script src="js/mobile.js"></script>
 </body>
 </html>
