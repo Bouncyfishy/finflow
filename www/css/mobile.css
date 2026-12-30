@@ -1,0 +1,134 @@
+/* ==================== МОБИЛЬНОЕ ВЫДВИЖНОЕ МЕНЮ (<= 1023px) ==================== */
+@media (max-width: 1023px) {
+  /* Убираем старую нижнюю панель и лишний отступ снизу */
+  .mobile-nav {
+    display: none !important;
+  }
+  .content-area {
+    padding: 12px 12px calc(24px + var(--safe-bottom)) 12px;
+  }
+  .toast-stack {
+    bottom: calc(16px + var(--safe-bottom));
+  }
+
+  /* Делаем иконку в левом верхнем углу кликабельной */
+  .mobile-brand-badge {
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.12s ease;
+  }
+  .mobile-brand-badge:active {
+    transform: scale(0.9);
+  }
+
+  /* Превращаем десктопный сайдбар в выдвижную шторку */
+  .sidebar {
+    display: flex !important;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(82vw, 280px);
+    padding-top: var(--safe-top);
+    padding-bottom: var(--safe-bottom);
+    z-index: 115;
+    transform: translateX(-105%);
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: none;
+    will-change: transform;
+  }
+  .sidebar.drawer-open {
+    transform: translateX(0);
+    box-shadow: 0 0 36px rgba(0, 0, 0, 0.45);
+  }
+  .sidebar.drawer-dragging {
+    transition: none !important;
+  }
+
+  /* Затемнение фона под открытым меню */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 110;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s ease;
+  }
+  .drawer-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* На широких экранах фон шторки всегда скрыт */
+@media (min-width: 1024px) {
+  .drawer-backdrop,
+  .ptr-indicator {
+    display: none !important;
+  }
+}
+
+/* ==================== PULL-TO-REFRESH ИНДИКАТОР ==================== */
+.ptr-indicator {
+  position: fixed;
+  top: calc(var(--safe-top) + var(--header-h) + 8px);
+  left: 50%;
+  transform: translate(-50%, -24px);
+  z-index: 105;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.ptr-indicator.visible {
+  opacity: 1;
+}
+.ptr-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  font-size: 14px;
+  color: var(--accent);
+  transition: transform 0.18s ease;
+}
+.ptr-indicator.ready .ptr-icon {
+  transform: rotate(180deg);
+}
+.ptr-indicator.loading .ptr-icon {
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  font-size: 0;
+  animation: ptrSpin 0.7s linear infinite;
+}
+@keyframes ptrSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Блокировка прокрутки фона при открытом боковом меню */
+html.drawer-locked,
+body.drawer-locked {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+.sidebar {
+  overscroll-behavior: contain;
+}
+
+.drawer-backdrop {
+  touch-action: none;
+}
