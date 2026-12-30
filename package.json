@@ -17,7 +17,7 @@
     "copyright": "Copyright © 2026 Bouncyfishy",
     "files": [
       "main.js",
-      "index.html",
+      "www/**/*",
       "icon.png"
     ],
     "win": {
@@ -35,7 +35,12 @@
     }
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1"
   }
 }

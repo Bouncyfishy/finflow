@@ -1,0 +1,10 @@
+{
+  "appId": "com.finflow.app",
+  "appName": "ФинФлоу",
+  "webDir": "www",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}

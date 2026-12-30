@@ -4,3 +4,13 @@ dist/
 *.jks
 *.keystore
 .env
+*.bat
+# Android / Gradle
+android/.gradle/
+android/.idea/
+android/build/
+android/app/build/
+android/app/release/
+android/local.properties
+*.apk
+*.aab

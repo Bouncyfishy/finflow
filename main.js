@@ -23,7 +23,7 @@ function createWindow() {
     }
   });
 
-  win.loadFile(path.join(__dirname, 'index.html'));
+  win.loadFile(path.join(__dirname, 'www/index.html'));
 }
 
 app.whenReady().then(createWindow);
