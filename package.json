@@ -18,26 +18,18 @@
     "files": [
       "main.js",
       "www/**/*",
-      "icon.png"
+      "icon.png",
+	  "!node_modules/@capacitor/**"
     ],
     "win": {
-      "target": "nsis",
+      "target": "dir",
       "icon": "icon.png"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "perMachine": false,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "shortcutName": "ФинФлоу",
-      "language": "1049"
     }
   },
   "devDependencies": {
     "@capacitor/cli": "^9.2.1",
     "electron": "^45.8.2",
-    "electron-builder": "^26.18.0"
+    "electron-builder": "^25.1.8"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.1",
