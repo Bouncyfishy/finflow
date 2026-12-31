@@ -1,4 +1,4 @@
-const { app, BrowserWindow } = require('electron');
+const { app, BrowserWindow, shell } = require('electron');
 const path = require('path');
 
 // Доверяем сертификату Минцифры для серверов GigaChat
@@ -22,6 +22,14 @@ function createWindow() {
       webSecurity: false // Снимаем блокировку CORS для GigaChat API
     }
   });
+  // Открывать внешние ссылки (в том числе загрузку обновлений) в системном браузере
+    win.webContents.setWindowOpenHandler(({ url }) => {
+		if (url.startsWith('http://') || url.startsWith('https://')) {
+		shell.openExternal(url);
+		}
+		return { action: 'deny' };
+	});
+
 
   win.loadFile(path.join(__dirname, 'www/index.html'));
 }

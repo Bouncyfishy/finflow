@@ -95,8 +95,6 @@
     let sidebarWidth = 280;
     let touchInsideScrollableNav = false;
 
-    const TOP_LEFT_ZONE_X = 200;
-    const TOP_LEFT_ZONE_Y = 260;
     const PTR_THRESHOLD = 62;
 
     document.addEventListener('touchstart', (e) => {
@@ -148,18 +146,18 @@
             gestureMode = 'block-scroll';
           }
         } else {
-          const inTopLeft = startX <= TOP_LEFT_ZONE_X && startY <= TOP_LEFT_ZONE_Y;
-          const atPageTop = (window.scrollY || document.documentElement.scrollTop || 0) <= 2;
+          const inLeftHalf = startX <= window.innerWidth * 0.5;
+		  const atPageTop = (window.scrollY || document.documentElement.scrollTop || 0) <= 2;
 
-          if (inTopLeft && dx > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-            gestureMode = 'open-drawer';
-            sidebar.classList.add('drawer-dragging');
-          } else if (atPageTop && !ptrSyncing && dy > 12 && dy > Math.abs(dx) * 1.4) {
-            gestureMode = 'ptr';
-          } else {
-            gestureMode = 'ignore';
-            return;
-          }
+		  if (inLeftHalf && dx > 12 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+			gestureMode = 'open-drawer';
+			sidebar.classList.add('drawer-dragging');
+		  } else if (atPageTop && !ptrSyncing && dy > 12 && dy > Math.abs(dx) * 1.4) {
+			gestureMode = 'ptr';
+		  } else {
+			gestureMode = 'ignore';
+			return;
+		  }
         }
       }
 
