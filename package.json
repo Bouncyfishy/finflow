@@ -1,6 +1,6 @@
 {
   "name": "finflow-pc",
-  "version": "2.7.1",
+  "version": "2.7.2",
   "author": "Bouncyfishy",
   "description": "ФинФлоу — личный финансовый менеджер",
   "main": "main.js",

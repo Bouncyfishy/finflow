@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>ФинФлоу — Финансовый менеджер v2.7.1</title>
+  <title>ФинФлоу — Финансовый менеджер v2.7.2</title>
   <style>
     /* ==================== CSS-ПЕРЕМЕННЫЕ И ТЕМЫ ==================== */
     :root, [data-theme="light"] {
@@ -1089,7 +1089,7 @@
         <div style="min-width:0;flex:1">
           <div style="display:flex;align-items:center;gap:6px">
             <span class="brand-name">ФинФлоу</span>
-            <span class="badge badge-accent app-ver-badge" style="font-size:10px;padding:2px 7px">v2.7.1</span>
+            <span class="badge badge-accent app-ver-badge" style="font-size:10px;padding:2px 7px">v2.7.2</span>
           </div>
           <div class="brand-sub">Умный учёт финансов</div>
         </div>
@@ -1705,18 +1705,18 @@
 
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button type="button" class="btn btn-primary" onclick="saveAndTestSync()">Сохранить и проверить</button>
-              <button type="button" class="btn btn-success" onclick="pushToCloud(false)">↑ Отправить в таблицу</button>
-              <button type="button" class="btn btn-secondary" onclick="pullFromCloud(false)">↓ Загрузить из таблицы</button>
+              <button type="button" class="btn btn-secondary" onclick="syncNow()">Синхронизировать</button>
             </div>
+            <p id="gsSyncMessage" class="card-sub" role="status"></p>
 
             <details style="margin-top:16px;background:var(--bg-subtle);border-radius:var(--radius-md);padding:14px">
               <summary style="font-weight:600;font-size:13px;cursor:pointer">Инструкция и код скрипта для Google Таблицы (нажмите, чтобы открыть)</summary>
               <ol style="margin:12px 0 12px 20px;font-size:13px;color:var(--text-secondary);line-height:1.6">
-                <li>Создайте новую таблицу на <strong>sheets.google.com</strong> (например, «ФинФлоу База»).</li>
+                <li>Для первого подключения создайте таблицу. Для обновления откройте существующую таблицу и сохраните резервные копии на обоих устройствах.</li>
                 <li>В верхнем меню нажмите <strong>Расширения → Apps Script</strong>.</li>
                 <li>Удалите весь текст в редакторе и вставьте код ниже. (Если указали секретный ключ, впишите его в <code>SECRET_KEY</code>).</li>
-                <li>Нажмите <strong>Начать развёртывание → Новое развёртывание</strong>, выберите тип <strong>Веб-приложение</strong>.</li>
-                <li>В поле «У кого есть доступ» выберите <strong>Все (Anyone)</strong> и нажмите <strong>Развернуть</strong>.</li>
+                <li>Если синхронизация уже настроена, в <strong>Управление развёртываниями</strong> выпустите новую версию существующего веб-приложения с прежним URL. Для новой таблицы создайте развёртывание типа <strong>Веб-приложение</strong>.</li>
+                <li>Если для подключения без входа Google требуется доступ <strong>Все (Anyone)</strong>, защитите запросы секретным ключом. Укажите его в скрипте и на обоих устройствах.</li>
                 <li>Скопируйте полученный URL <code>.../exec</code>, вставьте выше и нажмите <strong>Сохранить и проверить</strong>.</li>
               </ol>
               <div style="display:flex;justify-content:flex-end;margin-bottom:6px">
@@ -1803,12 +1803,12 @@
 
           <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
             <div>
-              <div style="font-weight:700;font-size:14px">О приложении: ФинФлоу · Версия <span class="app-ver-num">2.7.1</span></div>
+              <div style="font-weight:700;font-size:14px">О приложении: ФинФлоу · Версия <span class="app-ver-num">2.7.2</span></div>
               <div class="card-sub">Универсальный финансовый менеджер с учётом вкладов, подписок, Советником, GigaChat ИИ и синхронизацией с Google Таблицами</div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
               <button type="button" class="btn btn-secondary btn-sm" onclick="checkForUpdates(true)">Проверить обновления</button>
-              <span class="badge badge-accent app-ver-badge">v2.7.1</span>
+              <span class="badge badge-accent app-ver-badge">v2.7.2</span>
             </div>
           </div>
         </section>
@@ -1846,7 +1846,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
         <div style="display:flex;align-items:center;gap:8px">
           <strong>Дополнительные разделы</strong>
-          <span class="badge badge-accent app-ver-badge" style="font-size:10px;padding:2px 7px">v2.7.1</span>
+          <span class="badge badge-accent app-ver-badge" style="font-size:10px;padding:2px 7px">v2.7.2</span>
         </div>
         <button type="button" class="icon-btn" style="width:30px;height:30px" onclick="closeMoreSheet()">✕</button>
       </div>
@@ -2208,7 +2208,7 @@
       <div class="modal-head">
         <div style="display:flex;align-items:center;gap:8px">
           <h3>Доступно обновление</h3>
-          <span id="updVerBadge" class="badge badge-green">v2.7.1</span>
+          <span id="updVerBadge" class="badge badge-green">v2.7.2</span>
         </div>
         <button type="button" class="icon-btn" style="width:32px;height:32px" onclick="closeModal('updateModal')">✕</button>
       </div>
@@ -2245,67 +2245,156 @@
 
   <div id="toastStack" class="toast-stack"></div>
 
-  <!-- Безопасный шаблон Google Apps Script (неисполняемый текстовый блок) -->
-  <script type="text/plain" id="gas-template">var SECRET_KEY = ""; // При желании впишите сюда ваш секретный ключ
+  <!-- Google Apps Script для копирования из настроек -->
+  <script type="text/plain" id="gas-template">var SECRET_KEY = ""; // Укажите тот же секретный ключ, что и в приложении.
+var SYNC_PROTOCOL = 2;
+var SNAPSHOT_MARKER = "FINFLOW_SYNC_V2";
 
 function doGet(e) {
-  try {
-    var p = (e && e.parameter) || {};
-    if (SECRET_KEY && p.secret !== SECRET_KEY) {
-      return jsonOut({ ok: false, error: "Неверный секретный ключ" });
-    }
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sheet = ss.getSheetByName("_FinFlow_DB");
-    if (!sheet) return jsonOut({ ok: true, data: null });
-    var raw = sheet.getRange("A1").getValue();
-    return jsonOut({ ok: true, data: raw ? JSON.parse(raw) : null });
-  } catch (err) {
-    return jsonOut({ ok: false, error: err.message });
-  }
+  if (e && e.parameter && e.parameter.action === "version") return jsonOut({ ok: true });
+  return jsonOut({ ok: false, error: "Обновите приложение ФинФлоу для синхронизации." });
 }
 
 function doPost(e) {
+  var lock;
+  var acquired = false;
   try {
     var body = JSON.parse(e.postData.contents);
-    if (SECRET_KEY && body.secret !== SECRET_KEY) {
-      return jsonOut({ ok: false, error: "Неверный секретный ключ" });
+    if (!body || body.protocol !== SYNC_PROTOCOL) {
+      return jsonOut({ ok: false, error: "Обновите приложение ФинФлоу для синхронизации." });
     }
+    if (SECRET_KEY && body.secret !== SECRET_KEY) {
+      return jsonOut({ ok: false, error: "Неверный секретный ключ." });
+    }
+    if (body.action !== "pull" && body.action !== "push") {
+      return jsonOut({ ok: false, error: "Неизвестное действие синхронизации." });
+    }
+
+    lock = LockService.getScriptLock();
+    acquired = lock.tryLock(10000);
+    if (!acquired) return jsonOut({ ok: true, retry: true });
+
     var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var dbSheet = ss.getSheetByName("_FinFlow_DB") || ss.insertSheet("_FinFlow_DB");
-    dbSheet.getRange("A1").setValue(JSON.stringify(body.data));
-    mirrorSheets(ss, body.data);
-    return jsonOut({ ok: true });
+    var sheet = ss.getSheetByName("_FinFlow_DB");
+    var current = readSnapshot(sheet);
+    if (body.action === "pull") {
+      return jsonOut({ ok: true, data: current.data, revision: current.revision });
+    }
+    if (body.revision !== current.revision) return jsonOut({ ok: true, retry: true });
+    if (!validSnapshot(body.data)) {
+      return jsonOut({ ok: false, error: "Некорректная база ФинФлоу." });
+    }
+
+    sheet = sheet || ss.insertSheet("_FinFlow_DB");
+    var revision = Utilities.getUuid();
+    writeSnapshot(sheet, body.data, revision, current.rows);
+    SpreadsheetApp.flush();
+
+    var warning = "";
+    try {
+      mirrorSheets(ss, body.data);
+      SpreadsheetApp.flush();
+    } catch (err) {
+      warning = "База сохранена, но листы «Счета» и «Операции» не удалось обновить.";
+    }
+    return jsonOut({ ok: true, revision: revision, warning: warning });
   } catch (err) {
     return jsonOut({ ok: false, error: err.message });
+  } finally {
+    if (acquired) lock.releaseLock();
   }
+}
+
+function validSnapshot(data) {
+  return data && data.preferences && !Array.isArray(data.preferences) && typeof data.preferences === "object" &&
+    ["accounts", "transactions", "budgets", "goals", "bills", "templates"].every(function(key) {
+      return Array.isArray(data[key]);
+    });
+}
+
+function readSnapshot(sheet) {
+  var first = sheet && sheet.getRange("A1").getValue();
+  if (!first) return { data: null, revision: null, rows: 0 };
+  if (first !== SNAPSHOT_MARKER) {
+    var legacy = JSON.parse(first);
+    if (!legacy || !Array.isArray(legacy.accounts) || !Array.isArray(legacy.transactions)) {
+      throw new Error("Не удалось прочитать старую базу ФинФлоу.");
+    }
+    return { data: legacy, revision: "legacy", rows: 1 };
+  }
+
+  var header = sheet.getRange(2, 1, 2, 1).getValues();
+  var revision = header[0][0];
+  var count = Number(header[1][0]);
+  if (typeof revision !== "string" || !revision || !Number.isSafeInteger(count) || count < 1 || count > sheet.getMaxRows() - 3) {
+    throw new Error("Повреждён заголовок базы ФинФлоу.");
+  }
+  var raw = sheet.getRange(4, 1, count, 1).getValues().map(function(row) {
+    if (typeof row[0] !== "string" || row[0].charAt(0) !== ":") throw new Error("Не удалось прочитать базу ФинФлоу.");
+    return row[0].slice(1);
+  }).join("");
+  var data = JSON.parse(raw);
+  if (!validSnapshot(data)) throw new Error("Некорректная база ФинФлоу.");
+  return { data: data, revision: revision, rows: count + 3 };
+}
+
+function writeSnapshot(sheet, data, revision, oldRows) {
+  var raw = JSON.stringify(data);
+  var chunks = [];
+  var start = 0;
+  while (start < raw.length) {
+    var end = Math.min(start + 40000, raw.length);
+    var last = raw.charCodeAt(end - 1);
+    if (last >= 0xD800 && last <= 0xDBFF) end--;
+    chunks.push([":" + raw.slice(start, end)]);
+    start = end;
+  }
+  var rows = [[SNAPSHOT_MARKER], [revision], [chunks.length]].concat(chunks);
+  while (rows.length < oldRows) rows.push([""]);
+  ensureRows(sheet, rows.length);
+  sheet.getRange(1, 1, rows.length, 1).setValues(rows);
+}
+
+function ensureRows(sheet, count) {
+  var existing = sheet.getMaxRows();
+  if (count > existing) sheet.insertRowsAfter(existing, count - existing);
+}
+
+function asSheetText(value) {
+  var text = String(value == null ? "" : value);
+  return /^[\s]*[=+@-]/.test(text) ? "'" + text : text;
 }
 
 function mirrorSheets(ss, data) {
   var accSheet = ss.getSheetByName("Счета") || ss.insertSheet("Счета");
-  accSheet.clear();
   var capNames = { daily: "Ежедневная", monthly: "Ежемесячная", end: "В конце срока" };
   var accRows = [["Название", "Тип", "Банк", "Баланс", "Ставка %", "Капитализация", "Срок (мес.)"]];
-  (data.accounts || []).forEach(function(a) {
-    accRows.push([a.name, a.type, a.institution || "", Number(a.balance || 0).toFixed(2), a.interestRate || 0, capNames[a.capitalization] || "", a.termMonths || ""]);
+  data.accounts.forEach(function(a) {
+    accRows.push([asSheetText(a.name), asSheetText(a.type), asSheetText(a.institution), Number(a.balance || 0).toFixed(2), Number(a.interestRate) || 0, capNames[a.capitalization] || "", Number(a.termMonths) || ""]);
   });
+  ensureRows(accSheet, accRows.length);
+  accSheet.clear();
   accSheet.getRange(1, 1, accRows.length, 7).setValues(accRows);
 
   var txSheet = ss.getSheetByName("Операции") || ss.insertSheet("Операции");
-  txSheet.clear();
   var txRows = [["Дата", "Тип", "Описание", "Категория", "Сумма", "Комментарий"]];
-  (data.transactions || []).forEach(function(t) {
-    txRows.push([t.date, t.type, t.merchant, t.category || "Перевод", Number(t.amount || 0).toFixed(2), t.notes || ""]);
+  data.transactions.forEach(function(t) {
+    txRows.push([asSheetText(t.date), asSheetText(t.type), asSheetText(t.merchant), asSheetText(t.category || "Перевод"), Number(t.amount || 0).toFixed(2), asSheetText(t.notes)]);
   });
+  ensureRows(txSheet, txRows.length);
+  txSheet.clear();
   txSheet.getRange(1, 1, txRows.length, 6).setValues(txRows);
 }
 
 function jsonOut(obj) {
+  obj.protocol = SYNC_PROTOCOL;
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }</script>
+  <script src="js/sync.js"></script>
 
   <script>
     // ==================== КОНСТАНТЫ И СОСТОЯНИЕ ====================
-    const APP_VERSION = '2.7.1';
+    const APP_VERSION = '2.7.2';
     const GITHUB_REPO = 'Bouncyfishy/finflow';
     const SKIP_UPDATE_KEY = 'finflow_skip_ver_v1';
     let latestFoundVersion = '';	
@@ -2394,6 +2483,8 @@ function jsonOut(obj) {
     let activeTab = 'dashboard';
     let accountFilter = 'all';
     let autoPushTimer = null;
+    let syncBaseline = null;
+    let syncInProgress = null;
 
     // ==================== УТИЛИТЫ ====================
     function roundMoney(val) {
@@ -2572,7 +2663,14 @@ function jsonOut(obj) {
     function loadState() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) appData = normalizeData(JSON.parse(saved));
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appData = normalizeData(parsed);
+          const baseline = parsed.syncBaseline;
+          if (baseline?.data && typeof baseline.url === 'string' && typeof baseline.revision === 'string') {
+            syncBaseline = { ...baseline, data: normalizeData(baseline.data) };
+          }
+        }
       } catch (e) { console.warn('Storage read error', e); }
       try {
         const sc = localStorage.getItem(SYNC_CFG_KEY);
@@ -2599,17 +2697,28 @@ function jsonOut(obj) {
       applyTheme();
     }
 
+    function persistLocalSnapshot(data, baseline) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(baseline ? { ...data, syncBaseline: baseline } : data));
+      } catch (err) {
+        throw new Error('Не удалось сохранить данные на устройстве. Проверьте свободное место.');
+      }
+    }
+
+    function scheduleAutoSync() {
+      clearTimeout(autoPushTimer);
+      autoPushTimer = setTimeout(() => syncNow(true), 1800);
+    }
+
     function persistState(markDirty = true) {
       if (markDirty) appData.updatedAt = Date.now();
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-      } catch (e) {
-        showToast('Не удалось сохранить локально (ограничение браузера)', 'error');
+        persistLocalSnapshot(appData, syncBaseline);
+      } catch (err) {
+        showToast(err.message, 'error');
+        return;
       }
-      if (markDirty && syncCfg.url && syncCfg.autoSync) {
-        clearTimeout(autoPushTimer);
-        autoPushTimer = setTimeout(() => pushToCloud(true), 1800);
-      }
+      if (markDirty && syncCfg.url && syncCfg.autoSync) scheduleAutoSync();
     }
 
     function persistSyncCfg() {
@@ -4456,19 +4565,11 @@ function jsonOut(obj) {
 
     function applyTxBalances(tx, sign = 1) {
       if (!tx) return;
-      const amt = Number(tx.amount || 0) * sign;
-      const fromAcc = appData.accounts.find(x => x.id === tx.accountId);
-      if (tx.type === 'income') {
-        adjustBalance(tx.accountId, fromAcc && fromAcc.type === 'loan' ? -amt : amt);
-      } else if (tx.type === 'expense') {
-        adjustBalance(tx.accountId, fromAcc && fromAcc.type === 'loan' ? amt : -amt);
-      } else {
-        const toAcc = appData.accounts.find(x => x.id === tx.toAccountId);
-        adjustBalance(tx.accountId, fromAcc && fromAcc.type === 'loan' ? amt : -amt);
-        adjustBalance(tx.toAccountId, toAcc && toAcc.type === 'loan' ? -amt : amt);
+      const accountType = id => appData.accounts.find(account => account.id === id)?.type;
+      for (const [id, delta] of FinFlowSync.transactionDeltas(tx, accountType)) {
+        adjustBalance(id, sign * delta / 100);
       }
     }
-	
 
     function saveTransaction(e) {
       e.preventDefault();
@@ -4856,7 +4957,7 @@ function jsonOut(obj) {
 
       const accId = document.getElementById('payBillAccount').value;
       if (accId) {
-        appData.transactions.unshift({
+        const tx = {
           id: genId(),
           type: 'expense',
           amount: roundMoney(b.amount),
@@ -4866,8 +4967,9 @@ function jsonOut(obj) {
           merchant: b.name,
           notes: pm > 1 ? `Продление на ${pm} мес. (до ${fmtDate(b.nextDate)})` : 'Регулярный платёж',
           subscriptionMonths: pm
-        });
-        adjustBalance(accId, -b.amount);
+        };
+        appData.transactions.unshift(tx);
+        applyTxBalances(tx);
       }
       persistState(true);
       renderAll();
@@ -4956,7 +5058,9 @@ function jsonOut(obj) {
       renderAll();
     }
 
-    function updateSyncIndicators(state, text) {
+    function updateSyncIndicators(state, text, detail = '') {
+      const message = document.getElementById('gsSyncMessage');
+      if (message) message.textContent = detail;
       ['sideSyncDot', 'headSyncDot'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.className = `sync-dot ${state}`;
@@ -4975,90 +5079,131 @@ function jsonOut(obj) {
     }
 
     async function saveAndTestSync() {
-      syncCfg.url = document.getElementById('gsUrlInput').value.trim();
-      syncCfg.secret = document.getElementById('gsSecretInput').value.trim();
-      syncCfg.autoSync = document.getElementById('gsAutoSyncInput').checked;
-      persistSyncCfg();
-      if (!syncCfg.url) {
-        updateSyncIndicators('', 'Облако не настроено');
-        showToast('Укажите URL веб-приложения Google Apps Script', 'error');
-        return;
+      clearTimeout(autoPushTimer);
+      const url = document.getElementById('gsUrlInput').value.trim();
+      const secret = document.getElementById('gsSecretInput').value.trim();
+      const autoSync = document.getElementById('gsAutoSyncInput').checked;
+      if (url !== syncCfg.url || secret !== syncCfg.secret) {
+        syncCfg = { url, secret, autoSync, lastSync: '' };
+      } else {
+        syncCfg.autoSync = autoSync;
       }
+      persistSyncCfg();
+      await syncInProgress;
       await syncNow();
     }
 
-    async function syncNow() {
+    async function cloudRequest(config, action, changes = {}) {
+      const res = await fetch(config.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ protocol: 2, action, secret: config.secret, ...changes })
+      });
+      if (!res.ok) throw new Error(`Google Apps Script: HTTP ${res.status}.`);
+      let reply;
+      try {
+        reply = await res.json();
+      } catch (err) {
+        throw new Error('Проверьте URL и доступ к веб-приложению Apps Script.');
+      }
+      if (reply?.protocol !== 2) throw new Error('Обновите код и версию развёртывания Google Apps Script.');
+      if (!reply.ok) throw new Error(reply.error || 'Ошибка Google Apps Script.');
+      return reply;
+    }
+
+    function validateCloudSnapshot(reply) {
+      if (reply.data === null && reply.revision === null) return null;
+      if (typeof reply.revision !== 'string' || !reply.revision ||
+          !Array.isArray(reply.data?.accounts) || !Array.isArray(reply.data?.transactions)) {
+        throw new Error('Google Apps Script вернул некорректную базу.');
+      }
+      const state = normalizeData(reply.data);
+      for (const [collection, [key, label]] of Object.entries(FinFlowSync.collections)) {
+        FinFlowSync.indexRows(state[collection], key, label);
+      }
+      return state;
+    }
+
+    function storeSyncedState(data, baseline) {
+      // Save the two snapshots together, so a restart never associates local edits with the wrong baseline.
+      const savedBaseline = baseline && { ...baseline, data: JSON.parse(JSON.stringify(baseline.data)) };
+      persistLocalSnapshot(data, savedBaseline);
+      appData = data;
+      syncBaseline = savedBaseline;
+    }
+
+    async function reconcileWithCloud(config) {
+      // Older deployments treat every POST as a write. Check the version with a read-only request first.
+      const versionUrl = new URL(config.url);
+      versionUrl.searchParams.set('action', 'version');
+      const version = await fetch(versionUrl.href, { cache: 'no-store' });
+      const info = await version.json().catch(() => null);
+      if (syncCfg !== config) return;
+      if (!version.ok || info?.protocol !== 2 || !info.ok) {
+        throw new Error('Обновите код и версию развёртывания Google Apps Script.');
+      }
+      for (let attempt = 0; attempt < 4; attempt++) {
+        const reply = await cloudRequest(config, 'pull');
+        if (syncCfg !== config) return;
+        if (reply.retry) continue;
+
+        const cloud = validateCloudSnapshot(reply);
+        const baseline = syncBaseline?.url === config.url ? syncBaseline : null;
+        if (baseline && baseline.revision !== 'legacy' && reply.revision === 'legacy') {
+          throw new Error('В таблице восстановлена старая версия базы. Проверьте подключение и резервную копию.');
+        }
+        const merged = FinFlowSync.reconcile(baseline?.data, appData, cloud, createEmptyData());
+        // Bring in cloud changes before sending. Edits during the POST then build on the merged local state.
+        const changed = !FinFlowSync.sameData(appData, merged);
+        storeSyncedState(merged, cloud && { url: config.url, data: cloud, revision: reply.revision });
+        if (changed) {
+          applyTheme();
+          renderAll();
+        }
+        if (cloud && FinFlowSync.sameData(merged, cloud)) return { warning: '' };
+
+        const sent = JSON.parse(JSON.stringify(merged));
+        const result = await cloudRequest(config, 'push', { revision: reply.revision, data: sent });
+        if (syncCfg !== config) return;
+        if (result.retry) continue;
+        if (typeof result.revision !== 'string' || !result.revision) {
+          throw new Error('Google Apps Script не подтвердил запись базы.');
+        }
+        storeSyncedState(appData, { url: config.url, data: sent, revision: result.revision });
+        if (config.autoSync && !FinFlowSync.sameData(appData, sent)) scheduleAutoSync();
+        return result;
+      }
+      throw new Error('В таблице идут другие записи. Повторите синхронизацию чуть позже.');
+    }
+
+    async function syncNow(silent = false) {
       if (!syncCfg.url) {
         updateSyncIndicators('', 'Облако не настроено');
-        showToast('Сначала укажите URL Google Таблицы в Настройках', 'info');
+        if (!silent) showToast('Сначала укажите URL Google Таблицы в Настройках', 'info');
         return;
       }
+      if (syncInProgress) return syncInProgress;
+      const config = syncCfg;
       updateSyncIndicators('busy', 'Синхронизация...');
-      try {
-        const sep = syncCfg.url.includes('?') ? '&' : '?';
-        const res = await fetch(`${syncCfg.url}${sep}action=pull&secret=${encodeURIComponent(syncCfg.secret || '')}`);
-        const json = await res.json();
-        if (!json.ok) throw new Error(json.error || 'Ошибка скрипта');
-
-        if (json.data && Number(json.data.updatedAt) > Number(appData.updatedAt || 0)) {
-          appData = normalizeData(json.data);
-          persistState(false);
-          renderAll();
-          syncCfg.lastSync = new Date().toLocaleTimeString('ru-RU');
+      syncInProgress = (async () => {
+        try {
+          const result = await reconcileWithCloud(config);
+          if (syncCfg !== config || !result) return;
+          config.lastSync = new Date().toLocaleTimeString('ru-RU');
           persistSyncCfg();
-          updateSyncIndicators('ok', 'Синхронизировано');
-          showToast('Данные загружены из Google Таблицы');
-        } else {
-          await pushToCloud(false);
+          document.getElementById('gsLastSyncText').textContent = `Последняя синхронизация: ${config.lastSync}`;
+          updateSyncIndicators(result.warning ? 'err' : 'ok', result.warning ? 'Проверьте таблицу' : 'Синхронизировано', result.warning);
+          if (!silent || result.warning) showToast(result.warning || 'Данные синхронизированы', result.warning ? 'info' : 'success');
+        } catch (err) {
+          if (syncCfg !== config) return;
+          updateSyncIndicators('err', 'Ошибка синхронизации', err.message);
+          if (!silent) showToast(err.message, 'error');
         }
-      } catch (err) {
-        updateSyncIndicators('err', 'Ошибка связи');
-        showToast('Ошибка синхронизации: ' + err.message, 'error');
-      }
-    }
-
-    async function pushToCloud(silent = false) {
-      if (!syncCfg.url) return;
-      updateSyncIndicators('busy', 'Отправка...');
+      })();
       try {
-        const res = await fetch(syncCfg.url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'push', secret: syncCfg.secret || '', data: appData })
-        });
-        const json = await res.json();
-        if (!json.ok) throw new Error(json.error || 'Ошибка записи');
-        syncCfg.lastSync = new Date().toLocaleTimeString('ru-RU');
-        persistSyncCfg();
-        updateSyncIndicators('ok', 'Синхронизировано');
-        renderSettings();
-        if (!silent) showToast('Данные отправлены в Google Таблицу');
-      } catch (err) {
-        updateSyncIndicators('err', 'Ошибка отправки');
-        if (!silent) showToast('Не удалось отправить данные: ' + err.message, 'error');
-      }
-    }
-
-    async function pullFromCloud(silent = false) {
-      if (!syncCfg.url) return;
-      updateSyncIndicators('busy', 'Загрузка...');
-      try {
-        const sep = syncCfg.url.includes('?') ? '&' : '?';
-        const res = await fetch(`${syncCfg.url}${sep}action=pull&secret=${encodeURIComponent(syncCfg.secret || '')}`);
-        const json = await res.json();
-        if (!json.ok) throw new Error(json.error || 'Ошибка чтения');
-        if (json.data) {
-          appData = normalizeData(json.data);
-          persistState(false);
-          renderAll();
-        }
-        syncCfg.lastSync = new Date().toLocaleTimeString('ru-RU');
-        persistSyncCfg();
-        updateSyncIndicators('ok', 'Синхронизировано');
-        if (!silent) showToast('Данные загружены из Google Таблицы');
-      } catch (err) {
-        updateSyncIndicators('err', 'Ошибка загрузки');
-        if (!silent) showToast('Не удалось загрузить данные: ' + err.message, 'error');
+        await syncInProgress;
+      } finally {
+        syncInProgress = null;
       }
     }
 
@@ -5279,7 +5424,7 @@ function jsonOut(obj) {
       openGoalModal, saveGoal, deleteGoal, openContribModal, saveContribution,
       onBillPeriodChange, updateBillModalPreview, openBillModal, saveBill, deleteBill,
       openPayBillModal, confirmPayBill,
-      addCategory, deleteCategory, saveAndTestSync, syncNow, pushToCloud, pullFromCloud,
+      addCategory, deleteCategory, saveAndTestSync, syncNow,
       copyAppsScript, exportBackupJson, importBackupJson, exportCsv,
       openResetModal, confirmResetData, loadSampleData,
       runGigaChatAnalysis, clearGigaChatCache, toggleGcKeyVisibility,
@@ -5296,7 +5441,7 @@ function jsonOut(obj) {
         updatePrivacyButton();		
         if (syncCfg.url) {
           updateSyncIndicators('ok', 'Подключено');
-          if (syncCfg.autoSync) syncNow();
+          if (syncCfg.autoSync) syncNow(true);
         } else {
           updateSyncIndicators('', 'Облако не настроено');
         }
