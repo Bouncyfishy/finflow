@@ -1766,7 +1766,7 @@
               <h3 class="card-title" style="margin-bottom:14px">Резервные копии и данные</h3>
               <div style="display:flex;flex-direction:column;gap:8px">
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
-                  <button type="button" class="btn btn-secondary" style="flex:1" onclick="exportBackupJson()">Экспорт (.json)</button>
+                  <button type="button" class="btn btn-secondary" style="flex:1" id="exportBackupBtn" onclick="exportBackupJson()">Экспорт (.json)</button>
                   <label class="btn btn-secondary" style="flex:1;cursor:pointer">
                     Импорт (.json)
                     <input type="file" accept=".json" style="display:none" onchange="importBackupJson(event)" />
@@ -5215,12 +5215,30 @@ function jsonOut(obj) {
     }
 
     // ==================== ЭКСПОРТ / ИМПОРТ / ДЕМО ====================
-    function exportBackupJson() {
-      const payload = Object.assign({ version: APP_VERSION }, appData);
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    async function exportBackupJson() {
+      const fileName = `finflow_v${APP_VERSION}_backup_${getTodayStr()}.json`;
+      const json = JSON.stringify({ version: APP_VERSION, ...appData }, null, 2);
+      if (window.Capacitor?.getPlatform() === 'android') {
+        const button = document.getElementById('exportBackupBtn');
+        if (button.disabled) return;
+        button.disabled = true;
+        try {
+          const result = await window.Capacitor.Plugins.BackupExport.saveJson({ fileName, json });
+          if (result.saved) {
+            showToast(result.inDownloads ? 'Резервная копия сохранена в папке «Загрузки»' : 'Резервная копия сохранена');
+          }
+        } catch (err) {
+          showToast('Не удалось сохранить резервную копию JSON', 'error');
+        } finally {
+          button.disabled = false;
+        }
+        return;
+      }
+
+      const blob = new Blob([json], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `finflow_v${APP_VERSION}_backup_${getTodayStr()}.json`;
+      a.download = fileName;
       a.click();
       showToast('Резервная копия сохранена');
     }
